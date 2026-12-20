@@ -1,0 +1,69 @@
+{
+  "name": "pynq_z2_dot4_soc",
+  "target": "pynq-z2",
+  "description": "Clean PYNQ-Z2 (xc7z020) SoC memory map for INT8 DOT4 CNN accelerator",
+  "regions": [
+    {
+      "name": "axi_dma_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x4040_0000",
+      "size": "64K",
+      "compatible": "xlnx,axi-dma-1.00.a",
+      "irqs": [61, 62],
+      "description": "Scatter-gather DMA for input feature maps and output activations",
+      "registers": [
+        {"name": "MM2S_DMACR", "offset": "0x0000", "width": 32, "access": "RW", "reset": "0x00010002", "description": "MM2S DMA control"},
+        {"name": "MM2S_DMASR", "offset": "0x0004", "width": 32, "access": "RW", "reset": "0x00010002", "description": "MM2S DMA status"},
+        {"name": "MM2S_SA", "offset": "0x0018", "width": 32, "access": "RW", "description": "MM2S source address"},
+        {"name": "MM2S_LENGTH", "offset": "0x0028", "width": 32, "access": "RW", "description": "MM2S transfer length"},
+        {"name": "S2MM_DMACR", "offset": "0x0030", "width": 32, "access": "RW", "description": "S2MM DMA control"},
+        {"name": "S2MM_DMASR", "offset": "0x0034", "width": 32, "access": "RW", "description": "S2MM DMA status"},
+        {"name": "S2MM_DA", "offset": "0x0048", "width": 32, "access": "RW", "description": "S2MM destination address"},
+        {"name": "S2MM_LENGTH", "offset": "0x0058", "width": 32, "access": "RW", "description": "S2MM transfer length"}
+      ]
+    },
+    {
+      "name": "dot4_accel_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x43C0_0000",
+      "size": "64K",
+      "compatible": "ian684,dot4-accel-1.0",
+      "irq": 63,
+      "description": "INT8 DOT4 systolic CNN accelerator CSR block",
+      "registers": [
+        {"name": "CTRL", "offset": "0x0000", "width": 32, "access": "RW", "description": "Start/soft-reset/IRQ enable"},
+        {"name": "STATUS", "offset": "0x0004", "width": 32, "access": "RO", "description": "Busy/done/error flags"},
+        {"name": "LAYER_CFG", "offset": "0x0008", "width": 32, "access": "RW", "description": "Layer dimensions and stride"},
+        {"name": "SCALE_SHIFT", "offset": "0x000C", "width": 32, "access": "RW", "description": "Requantization shift/multiplier"},
+        {"name": "CYCLE_LO", "offset": "0x0010", "width": 32, "access": "RO", "description": "Kernel cycle counter [31:0]"},
+        {"name": "CYCLE_HI", "offset": "0x0014", "width": 32, "access": "RO", "description": "Kernel cycle counter [63:32]"}
+      ]
+    },
+    {
+      "name": "axi_gpio_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x4120_0000",
+      "size": "64K",
+      "compatible": "xlnx,axi-gpio-2.0",
+      "description": "Board LEDs and buttons",
+      "registers": [
+        {"name": "GPIO_DATA", "offset": "0x0000", "width": 32, "access": "RW"},
+        {"name": "GPIO_TRI", "offset": "0x0004", "width": 32, "access": "RW"}
+      ]
+    },
+    {
+      "name": "perf_ctr_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x43C1_0000",
+      "size": "64K",
+      "compatible": "ian684,perf-ctr-1.0",
+      "irq": 64,
+      "description": "AXI stream stall and bandwidth profiler",
+      "registers": [
+        {"name": "CTRL", "offset": "0x0000", "width": 32, "access": "RW"},
+        {"name": "STALL_CNT", "offset": "0x0004", "width": 32, "access": "RO"},
+        {"name": "BEAT_CNT", "offset": "0x0008", "width": 32, "access": "RO"}
+      ]
+    }
+  ]
+}

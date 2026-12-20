@@ -1,0 +1,36 @@
+{
+  "name": "buggy_soc",
+  "target": "xc7z020",
+  "description": "Intentional defects covering overlap, alignment, range, IRQ, and register bugs",
+  "regions": [
+    {
+      "name": "axi_dma_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x4040_0000",
+      "size": "64K",
+      "irq": 61,
+      "registers": [
+        {"name": "CTRL", "offset": "0x0000", "width": 32, "access": "RW"},
+        {"name": "STATUS", "offset": "0x0002", "width": 32, "access": "RO"}
+      ]
+    },
+    {
+      "name": "dot4_accel_0",
+      "bus": "M_AXI_GP0",
+      "base": "0x4040_8000",
+      "size": "64K",
+      "irq": 61,
+      "registers": [
+        {"name": "CTRL", "offset": "0x0000", "width": 32, "access": "RW"},
+        {"name": "OVER_END", "offset": "0x10000", "width": 32, "access": "RW"}
+      ]
+    },
+    {
+      "name": "bad_range_ip",
+      "bus": "M_AXI_GP0",
+      "base": "0x8000_0000",
+      "size": "64K",
+      "irq": 70
+    }
+  ]
+}

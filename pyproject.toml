@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memmap-lint"
+version = "0.1.0"
+description = "Zero-dependency SoC memory map, IRQ, and C/Python/Device-Tree drift linter and generator for FPGAs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+memmap-lint = "memmap_lint.cli:main"
